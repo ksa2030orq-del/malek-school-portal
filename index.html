@@ -14,6 +14,7 @@
       --green: #08736d;
       --green-dark: #064c4b;
       --green-deep: #073b3d;
+      --brand-teal: #08685c;
       --mint: #dff3ed;
       --blue: #176b87;
       --ink: #18343a;
@@ -40,18 +41,24 @@
     body::after { bottom:-230px; left:-150px; box-shadow:0 0 0 35px rgba(23,107,135,.025),0 0 0 75px rgba(23,107,135,.02); }
     .page { width:min(1120px, calc(100% - 40px)); margin:auto; padding:18px 0 22px; }
 
-    /* الترويسة الأفقية الجديدة: الشعار يمين + خط فاصل + البيانات يساره */
-    header { text-align:center; padding:10px 0 12px; }
+    /* الترويسة العلوية: الشعار يمين + خط فاصل + البيانات يساره، ثم العنوان تحتهما */
+    header {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:8px 0 10px;
+    }
     .top-brand-bar {
-      display:inline-flex;
+      display:flex;
       align-items:center;
       justify-content:center;
       gap:18px;
-      padding:6px 10px;
+      padding:4px 10px;
     }
     .logo-wrap {
-      width:142px;
-      height:102px;
+      width:138px;
+      height:98px;
       flex-shrink:0;
       display:grid;
       place-items:center;
@@ -63,7 +70,7 @@
     .logo-wrap img { display:block; width:100%; height:100%; object-fit:contain; }
     .brand-divider {
       width:2px;
-      height:88px;
+      height:86px;
       flex-shrink:0;
       border-radius:4px;
       background:linear-gradient(180deg, var(--blue), var(--green));
@@ -75,15 +82,41 @@
       align-items:flex-start;
       text-align:right;
       gap:2px;
-      color:var(--green-deep);
+      color:var(--brand-teal);
     }
     .country-line { color:inherit; font-size:13.5px; font-weight:700; line-height:1.45; }
     .ministry-line { color:inherit; font-size:14px; font-weight:700; line-height:1.45; }
     .administration { color:inherit; font-size:13.5px; font-weight:600; line-height:1.45; }
     .school { color:inherit; font-size:14px; font-weight:700; line-height:1.45; }
 
-    h1 { margin:14px 0 4px; font-size:clamp(25px,4vw,38px); line-height:1.35; letter-spacing:-.7px; color:var(--green-deep); font-weight:700; }
-    .subtitle { margin:4px auto 0; max-width:680px; color:var(--muted); font-size:14.5px; line-height:1.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    /* إطار العنوان تحت الشعار والبيانات */
+    .title-frame {
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:14px auto 6px;
+      padding:8px 26px;
+      border-radius:16px;
+      background:linear-gradient(135deg, rgba(255,255,255,.94), rgba(223,243,237,.62));
+      border:1px solid rgba(8,115,109,.18);
+      box-shadow:0 8px 24px rgba(13,67,66,.06), inset 0 1px 0 rgba(255,255,255,.85);
+      backdrop-filter:blur(8px);
+    }
+    .title-frame::before {
+      content:"";
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      width:4px;
+      height:58%;
+      border-radius:6px;
+      background:linear-gradient(180deg, var(--green), var(--blue));
+    }
+    h1 { margin:0; font-size:clamp(22px,3.2vw,32px); line-height:1.35; letter-spacing:-.5px; color:var(--green-deep); font-weight:700; }
+
+    .subtitle { margin:4px auto 0; max-width:680px; color:var(--muted); font-size:14px; line-height:1.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .section-head { display:flex; align-items:center; justify-content:center; gap:12px; margin:14px 0 16px; color:#547075; font-size:13px; font-weight:600; }
     .section-head::before,.section-head::after { content:""; height:1px; width:58px; background:linear-gradient(90deg,transparent,#c8dbd5); }
     .section-head::after { transform:scaleX(-1); }
@@ -122,23 +155,33 @@
     .copyright { text-align:center; color:#a0aeae; font-size:11px; margin-top:21px; }
 
     @media (max-width:650px) {
-      .page { width:min(100% - 28px, 500px); padding-top:14px; }
-      header { padding:8px 0 10px; }
-      .top-brand-bar { gap:12px; padding:4px 0; }
-      .logo-wrap { width:92px; height:74px; }
-      .brand-divider { height:74px; }
-      .country-line { font-size:11.5px; }
-      .ministry-line { font-size:12px; }
-      .administration { font-size:11.5px; }
-      .school { font-size:12px; }
-      h1 { margin-top:12px; }
-      .subtitle { font-size:12.5px; padding:0 4px; white-space:normal; }
-      .cards { grid-template-columns:1fr; gap:15px; }
-      .system-card { min-height:235px; padding:22px; border-radius:21px; }
-      .card-title { margin-top:17px; font-size:20px; }
-      .card-action { padding-top:17px; }
-      footer { margin-top:32px; }
-      .leader { padding:12px 7px; }
+      .page { width:min(100% - 24px, 500px); padding-top:10px; padding-bottom:16px; }
+      header { padding:4px 0 8px; }
+      .top-brand-bar { gap:10px; padding:2px 0; }
+      .logo-wrap { width:84px; height:66px; }
+      .brand-divider { height:66px; }
+      .country-line { font-size:11px; line-height:1.35; }
+      .ministry-line { font-size:11.5px; line-height:1.35; }
+      .administration { font-size:11px; line-height:1.35; }
+      .school { font-size:11.5px; line-height:1.35; }
+      .title-frame { margin:10px auto 4px; padding:6px 18px; border-radius:13px; }
+      .subtitle { font-size:12px; padding:0 4px; white-space:normal; line-height:1.5; }
+      .section-head { margin:10px 0 11px; }
+      .cards { grid-template-columns:1fr; gap:10px; }
+
+      /* تقليص ارتفاع بطاقات النظامين في الجوال لظهورهما معًا بوضوح */
+      .system-card { min-height:132px; padding:14px 16px 13px; border-radius:18px; }
+      .icon-box { width:44px; height:44px; border-radius:13px; }
+      .icon-box svg { width:23px; height:23px; }
+      .number { font-size:10px; padding:4px 9px; }
+      .card-title { margin:10px 0 4px; font-size:16.5px; line-height:1.3; }
+      .card-desc { font-size:12px; line-height:1.55; max-width:none; }
+      .card-action { padding-top:10px; font-size:12.5px; }
+      .arrow { width:26px; height:26px; font-size:13px; }
+
+      .hint { margin:10px 0 0; font-size:11px; }
+      footer { margin-top:20px; padding-top:16px; }
+      .leader { padding:10px 7px; }
       .leader-name { font-size:12px; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
@@ -160,7 +203,9 @@
         </div>
       </div>
 
-      <h1>بوابة الأنظمة المدرسية</h1>
+      <div class="title-frame">
+        <h1>بوابة الأنظمة المدرسية</h1>
+      </div>
       <p class="subtitle">وصول سريع ومباشر إلى الأنظمة والخدمات المدرسية الموحدة.</p>
     </header>
 
